@@ -1,70 +1,30 @@
 import { readFileSync } from 'node:fs';
 
-var input = `#...#
-.....
-.....
-.....
-#...#`;
-var input = `#.###
-.##.#
-##.##
-.#.#.
-.##.#`;
-var input = `#..#
-.##.
-.##.
-#..#`;
-var input = `#####
-#####
-#####
-#####
-#####`;
-var input = `.#...
-....#
-.....
-#....
-...#.`;
-var input = `#..#..#
-.......
-.......
-#..#..#
-.......
-.......
-#..#..#`;
-var input = `#######
-#######
-#######
-#######
-#######
-#######
-#######`;
-var input = readFileSync('./day-03-input.txt', 'utf8').trimEnd();
-//
-// function solve(input) {
-//   console.log(input);
-//   const grid = input.split('\n');
-//   let count = 0;
-//   for (let i = 0; i < grid.length - 1; i++) {
-//     for (let j = 0; j < grid[i].length - 1; j++) {
-//       if (grid[i][j] === '#') {
-//         for (let d = 1; d < grid[i].length - j; d++) {
-//           if (
-//             grid[i][j + d] === '#' &&
-//             grid[i + d]?.[j] === '#' &&
-//             grid[i + d]?.[j + d] === '#'
-//           ) {
-//             count++;
-//           }
-//         }
-//       }
-//     }
-//   }
-//   console.log(count);
-// }
-// solve(input);
+const input = readFileSync('./day-03-input.txt', 'utf8').trimEnd();
 
-function solve(input) {
-  console.log(input);
+function solve1(input) {
+  const grid = input.split('\n');
+  let count = 0;
+  for (let i = 0; i < grid.length - 1; i++) {
+    for (let j = 0; j < grid[i].length - 1; j++) {
+      if (grid[i][j] === '#') {
+        for (let d = 1; d < grid[i].length - j; d++) {
+          if (
+            grid[i][j + d] === '#' &&
+            grid[i + d]?.[j] === '#' &&
+            grid[i + d]?.[j + d] === '#'
+          ) {
+            count++;
+          }
+        }
+      }
+    }
+  }
+  console.log(count);
+}
+solve1(input);
+
+function solve2(input) {
   const grid = input.split('\n');
   let count = 0;
   for (let i = 0; i < grid.length - 1; i++) {
@@ -91,4 +51,4 @@ function solve(input) {
   }
   console.log(count);
 }
-solve(input);
+solve2(input);
