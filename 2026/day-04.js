@@ -7,7 +7,7 @@ function solve(input, part) {
   const lines = part === 1 ? input.split('\n') : [input.split('\n').join('')];
   for (const line of lines) {
     outer: for (let len = 1; len <= line.length; len++) {
-      const instr = Array.from({ length: len }, () => '?');
+      const instr = Array(len).fill('?');
       for (let i = 0; i < line.length; i++) {
         if (instr[i % len] === '?') {
           instr[i % len] = line[i];
