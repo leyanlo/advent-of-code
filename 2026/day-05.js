@@ -22,7 +22,7 @@ function solve(input, part) {
           const n = +btn[2];
           nextCalc = ~~(calc[seq] / n);
         } else if (/\[\d->\d]/.test(btn)) {
-          const [from, to] = btn.slice(1, -1).split('->').map(Number);
+          const [from, to] = btn.match(/\d/g).map(Number);
           nextCalc = +('' + calc[seq]).replaceAll(from, to);
         } else if (btn === '[oct]') {
           nextCalc = +calc[seq].toString(8);
@@ -37,9 +37,7 @@ function solve(input, part) {
     }
     queue = Array.from(nextQueue);
   }
-  console.log(
-    [...new Set(Object.values(calc))].reduce((acc, n) => acc + n, 0)
-  );
+  console.log([...new Set(Object.values(calc))].reduce((acc, n) => acc + n, 0));
 }
 solve(input, 1);
 solve(input, 2);
