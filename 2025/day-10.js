@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { init } from 'z3-solver';
 
-const { Context, em } = await init();
+const { Context } = await init();
 const Z3 = Context('main');
 
 const input = readFileSync('./day-10-input.txt', 'utf8').trimEnd();
@@ -116,6 +116,3 @@ async function solve2(input) {
   console.log(sum);
 }
 await solve2(input);
-
-// https://github.com/Z3Prover/z3/issues/6701
-em.PThread.terminateAllThreads();
