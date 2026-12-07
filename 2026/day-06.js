@@ -35,13 +35,13 @@ function solve1(input) {
 }
 solve1(input);
 
-const ANCHORS = {
+const anchors = {
   1: [47, 30],
   2: [29, 59],
   3: [56, 35],
 };
 
-const TARGET = 2026;
+const target = 2026;
 
 function solve2(input) {
   const map = {};
@@ -59,30 +59,33 @@ function solve2(input) {
     .filter((entry) => entry[1].length === 2)
     .map((entry) => +entry[0]);
 
-  const findThings = (queue) => {
-    const seen = new Set(queue);
-    let i = 0;
-    while (queue.length) {
-      const nextQueue = new Set();
-      for (const node of queue) {
-        if (node === TARGET) {
-          console.log('found target', node, i);
-        } else if (node in ANCHORS) {
-          console.log('found anchor', node, i);
-        }
-
-        for (const neighbor of map[node]) {
-          if (seen.has(neighbor)) continue;
-
-          seen.add(neighbor);
-          nextQueue.add(neighbor);
-        }
+  // distance maps from each corner
+  const allCornerDists = corners.map((corner) => {
+    const dists = { [corner]: 0 };
+    const queue = [corner];
+    for (const node of queue) {
+      for (const neighbor of map[node]) {
+        if (neighbor in dists) continue;
+        dists[neighbor] = dists[node] + 1;
+        queue.push(neighbor);
       }
-      queue = [...nextQueue];
-      i++;
     }
-  };
-  findThings([corners[0]]);
-  findThings([corners[1]]);
+    return dists;
+  });
+
+  function diagonalAtTarget(diagonal) {
+    for (const cornerDists of allCornerDists) {
+      const values = Object.entries(anchors).map(([id, [x, y]]) => {
+        return diagonal(x, y) + cornerDists[target] - cornerDists[id];
+      });
+      if (new Set(values).size === 1) return values[0];
+    }
+  }
+
+  const sum = diagonalAtTarget((x, y) => x + y); // slope -1
+  const diff = diagonalAtTarget((x, y) => x - y); // slope +1
+  const x = (sum + diff) / 2;
+  const y = (sum - diff) / 2;
+  console.log([x, y].join());
 }
 solve2(input);
